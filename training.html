@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training — Camp Shenandoah 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="camp.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">⛺ Camp Shenandoah</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="standing-orders.html" class="nav-link">🩺 Standing Orders</a>
+      <a href="iap.html" class="nav-link">🚨 IAPs</a>
+      <a href="debrief.html" class="nav-link">📝 Debrief</a>
+      <a href="training.html" class="nav-link active">🎓 Training</a>
+    </div>
+    <a href="tel:911" class="nav-911">📞 911</a>
+  </div>
+</nav>
+
+<div class="page-hdr">
+  <div class="page-hdr-inner">
+    <div class="page-hdr-label">Virginia Headwaters Council, BSA — 2026</div>
+    <h1>🎓 Training Program &amp; Readiness Checklists</h1>
+    <p>For use at staff orientation and pre-camp readiness review. Progress saves locally on this device.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="alert alert-blue" style="margin-bottom:1.25rem;">
+    <strong>BSA NCAP &amp; ACA Standard:</strong> All written procedures, medication/equipment/supplies, and standing orders must be reviewed at least annually with staff. Training records must be maintained and available for accreditation review.
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="prog-wrap" id="progress-display">
+    <div>
+      <div class="prog-text" id="prog-label">Loading…</div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <button class="btn btn-outline" onclick="resetAll()" style="flex-shrink:0;">↺ Reset All</button>
+  </div>
+
+  <!-- TRAINING SCHEDULE -->
+  <details class="proto" open="">
+    <summary>📅 Training Schedule (Recommended) <span class="chev">›</span></summary>
+    <div class="proto-body">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>When</th><th>Who</th><th>Topics</th></tr></thead>
+          <tbody>
+            <tr><td><strong>30 days pre-camp</strong></td><td>Health Officer</td><td>Full standing orders review; medication audit; LZ site designation; contact list update</td></tr>
+            <tr><td><strong>Staff orientation Week 1</strong></td><td>All senior staff</td><td>IAP tabletop review; AED locations; chain of command; contact cards distributed</td></tr>
+            <tr><td><strong>Monday of each week</strong></td><td>All staff + campers</td><td>Code Red (fire) drill — just after noon</td></tr>
+            <tr><td><strong>Start of each program week</strong></td><td>Aquatics staff + designated responders</td><td>Missing Swimmer (Code Blue) drill</td></tr>
+            <tr><td><strong>Once per summer</strong></td><td>Senior staff</td><td>Active attacker tabletop + ALICE/AVERT review</td></tr>
+            <tr><td><strong>Once per summer</strong></td><td>All staff</td><td>Mental health: MESH awareness, homesickness, self-harm recognition, safe messaging</td></tr>
+            <tr><td><strong>End of each week</strong></td><td>Health Officer + Camp Director</td><td>Medication log review; incident log review; near-miss review</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.75rem;">
+        <a href="standing-orders.html" class="btn btn-outline">🩺 Standing Orders</a>
+        <a href="iap.html" class="btn btn-outline">🚨 IAPs</a>
+        <a href="debrief.html" class="btn btn-outline">📝 Debrief Forms</a>
+        <a href="index.html#contacts" class="btn btn-outline">📞 Emergency Contacts</a>
+      </div>
+    </div>
+  </details>
+
+  <!-- PRE-CAMP READINESS CHECKLIST -->
+  <p class="sec-title">🔧 Pre-Camp Readiness Checklist</p>
+  <p class="text-sm text-muted" style="margin-bottom:0.75rem;">Complete before the start of each camp session.</p>
+
+  <details class="ck-group" open="">
+    <summary>🏥 Health Lodge Setup <span class="ck-cnt" id="cnt-lodge">0 / 6</span><span class="chev">›</span></summary>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-lodge-1" onchange="tick(this)">
+      <span class="ck-text">Health Lodge stocked and inventoried per Council medication SOP<span class="ck-sub">Verify expiration dates on all medications and supplies</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-lodge-2" onchange="tick(this)">
+      <span class="ck-text">Emergency medications accessible and NOT locked<span class="ck-sub">Epinephrine auto-injectors, albuterol inhalers</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-lodge-3" onchange="tick(this)">
+      <span class="ck-text">Naloxone (Narcan) supply confirmed<span class="ck-sub">Ensure staff trained in administration</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-lodge-4" onchange="tick(this)">
+      <span class="ck-text">Refrigerated medication storage verified (check temp log)<span class="ck-sub">Insulin, other temperature-sensitive medications</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-lodge-5" onchange="tick(this)">
+      <span class="ck-text">Backup lighting available in Health Lodge for power outage<span class="ck-sub">Flashlights, headlamps with fresh batteries</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-lodge-6" onchange="tick(this)">
+      <span class="ck-text">Camp medical log initialized for this session</span>
+    </label>
+  </details>
+
+  <details class="ck-group" open="">
+    <summary>⚡ AED &amp; Emergency Equipment <span class="ck-cnt" id="cnt-aed">0 / 5</span><span class="chev">›</span></summary>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-aed-1" onchange="tick(this)">
+      <span class="ck-text">AED at Aquatics verified operational (battery, pads current)<span class="ck-sub">Check indicator light; document check in log</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-aed-2" onchange="tick(this)">
+      <span class="ck-text">AED at Rifle Range verified operational</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-aed-3" onchange="tick(this)">
+      <span class="ck-text">AED locations communicated to all staff at orientation</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-aed-4" onchange="tick(this)">
+      <span class="ck-text">Tourniquet and hemostatic dressing in Health Lodge kit</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-aed-5" onchange="tick(this)">
+      <span class="ck-text">Cold water immersion tub/container accessible for heat stroke treatment<span class="ck-sub">Fill capability confirmed; ice availability at dining facility</span></span>
+    </label>
+  </details>
+
+  <details class="ck-group" open="">
+    <summary>📋 Documentation &amp; Contacts <span class="ck-cnt" id="cnt-docs">0 / 5</span><span class="chev">›</span></summary>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-docs-1" onchange="tick(this)">
+      <span class="ck-text">All BSA Annual Health &amp; Medical Records received and reviewed<span class="ck-sub">Flag high-risk participants: severe allergies, diabetes, seizure disorders, cardiac, mental health</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-docs-2" onchange="tick(this)">
+      <span class="ck-text">High-risk participant list created and shared with Camp Director<span class="ck-sub">Confidentially, need-to-know only</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-docs-3" onchange="tick(this)">
+      <span class="ck-text">Emergency contact list printed and posted in Health Lodge</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-docs-4" onchange="tick(this)">
+      <span class="ck-text">Council Physician contact confirmed and number tested</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-docs-5" onchange="tick(this)">
+      <span class="ck-text">Landing Zone (LZ) primary and secondary sites designated<span class="ck-sub">GPS coordinates confirmed with 911 dispatch</span></span>
+    </label>
+  </details>
+
+  <details class="ck-group" open="">
+    <summary>🚗 Camp Operations <span class="ck-cnt" id="cnt-ops">0 / 5</span><span class="chev">›</span></summary>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-ops-1" onchange="tick(this)">
+      <span class="ck-text">Fire extinguisher locations mapped and operational status verified</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-ops-2" onchange="tick(this)">
+      <span class="ck-text">Evacuation site confirmed with Scout Executive<span class="ck-sub">Two exit routes from camp identified</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-ops-3" onchange="tick(this)">
+      <span class="ck-text">Weather monitoring tool confirmed (NOAA Weather Radio or app)<span class="ck-sub">Monitor daily; alert Camp Director if Excessive Heat Warning or Severe Weather Watch issued</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-ops-4" onchange="tick(this)">
+      <span class="ck-text">Transportation vehicle count and seat capacity inventoried for evacuation planning</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-ops-5" onchange="tick(this)">
+      <span class="ck-text">Camp roster finalized and distributed to Health Officer, Camp Director, and Commissioner</span>
+    </label>
+  </details>
+
+  <!-- HEALTH OFFICER ORIENTATION -->
+  <p class="sec-title">🩺 Health Officer Orientation Checklist</p>
+  <p class="text-sm text-muted" style="margin-bottom:0.75rem;">Complete on arrival for each session. Confirm with Camp Director.</p>
+
+  <details class="ck-group">
+    <summary>📚 Knowledge Competencies <span class="ck-cnt" id="cnt-know">0 / 5</span><span class="chev">›</span></summary>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-know-1" onchange="tick(this)">
+      <span class="ck-text">Reviewed all Standing Orders<span class="ck-sub">Note any updates since last session; confirm with Council Physician</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-know-2" onchange="tick(this)">
+      <span class="ck-text">Familiar with all Incident Action Plans in this app</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-know-3" onchange="tick(this)">
+      <span class="ck-text">Can recite the ICS command chain for Camp Shenandoah</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-know-4" onchange="tick(this)">
+      <span class="ck-text">Knows how to request air transport and has LZ sites designated</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-know-5" onchange="tick(this)">
+      <span class="ck-text">Familiar with 2024 AHA updated protocols: spinal restriction, heat stroke, drowning</span>
+    </label>
+  </details>
+
+  <details class="ck-group">
+    <summary>🛠️ Skill Competencies <span class="ck-cnt" id="cnt-skills">0 / 6</span><span class="chev">›</span></summary>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-skills-1" onchange="tick(this)">
+      <span class="ck-text">BLS/CPR current certification confirmed (required)<span class="ck-sub">Must not be expired for duration of camp session</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-skills-2" onchange="tick(this)">
+      <span class="ck-text">AED operation demonstrated on camp devices</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-skills-3" onchange="tick(this)">
+      <span class="ck-text">Epinephrine auto-injector administration demonstrated</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-skills-4" onchange="tick(this)">
+      <span class="ck-text">Tourniquet application demonstrated (confirm technique)</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-skills-5" onchange="tick(this)">
+      <span class="ck-text">Can describe START triage categories without reference</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-skills-6" onchange="tick(this)">
+      <span class="ck-text">SOAP note completion practiced or reviewed</span>
+    </label>
+  </details>
+
+  <details class="ck-group">
+    <summary>🏕️ Camp-Specific Orientation <span class="ck-cnt" id="cnt-camp">0 / 7</span><span class="chev">›</span></summary>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-camp-1" onchange="tick(this)">
+      <span class="ck-text">Physical tour of Health Lodge completed</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-camp-2" onchange="tick(this)">
+      <span class="ck-text">AED locations physically visited</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-camp-3" onchange="tick(this)">
+      <span class="ck-text">Route from Health Lodge to Aquatics walked/timed</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-camp-4" onchange="tick(this)">
+      <span class="ck-text">LZ sites physically visited; access routes confirmed</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-camp-5" onchange="tick(this)">
+      <span class="ck-text">Met with Camp Director; communication plan established</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-camp-6" onchange="tick(this)">
+      <span class="ck-text">Radio assigned and channel confirmed; communication tested with Camp Office</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-camp-7" onchange="tick(this)">
+      <span class="ck-text">All high-risk participants' health forms personally reviewed<span class="ck-sub">Diabetes, seizure disorders, severe allergies, anaphylaxis, cardiac conditions, mental health</span></span>
+    </label>
+  </details>
+
+  <!-- ALL STAFF ORIENTATION -->
+  <p class="sec-title">👥 All Staff — Orientation Topics</p>
+  <p class="text-sm text-muted" style="margin-bottom:0.75rem;">Minimum required before opening day.</p>
+
+  <details class="ck-group">
+    <summary>📡 Emergency Response Basics <span class="ck-cnt" id="cnt-er">0 / 5</span><span class="chev">›</span></summary>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-er-1" onchange="tick(this)">
+      <span class="ck-text">Emergency contact list distributed and saved in phone<span class="ck-sub">Index card provided; review contacts page in this app</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-er-2" onchange="tick(this)">
+      <span class="ck-text">AED locations known: Aquatics + Rifle Range</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-er-3" onchange="tick(this)">
+      <span class="ck-text">ICS command chain explained: who is in charge when</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-er-4" onchange="tick(this)">
+      <span class="ck-text">Radio protocol reviewed: plain language except Code Red and Code Blue</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-er-5" onchange="tick(this)">
+      <span class="ck-text">Media policy: no independent statements; all press to Scout Executive</span>
+    </label>
+  </details>
+
+  <details class="ck-group">
+    <summary>🩺 Medical Response Awareness <span class="ck-cnt" id="cnt-med">0 / 4</span><span class="chev">›</span></summary>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-med-1" onchange="tick(this)">
+      <span class="ck-text">Can recognize signs of anaphylaxis and knows to call Health Officer immediately</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-med-2" onchange="tick(this)">
+      <span class="ck-text">Knows epinephrine auto-injector location and can administer in emergency (Virginia law permits)</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-med-3" onchange="tick(this)">
+      <span class="ck-text">Can recognize heat stroke vs. heat exhaustion; knows cold water immersion is immediate treatment for heat stroke</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-med-4" onchange="tick(this)">
+      <span class="ck-text">Current CPR/First Aid certification (required for all staff)<span class="ck-sub">Document certification number and expiration date</span></span>
+    </label>
+  </details>
+
+  <details class="ck-group">
+    <summary>🛡️ Youth Protection &amp; Safety <span class="ck-cnt" id="cnt-yp">0 / 4</span><span class="chev">›</span></summary>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-yp-1" onchange="tick(this)">
+      <span class="ck-text">BSA Youth Protection Training current (required annually)</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-yp-2" onchange="tick(this)">
+      <span class="ck-text">Mandatory reporting obligations reviewed<span class="ck-sub">BSA SafeScouting: 844-726-8871 · Virginia CPS: 800-552-7096</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-yp-3" onchange="tick(this)">
+      <span class="ck-text">Two-deep leadership requirements reviewed and understood</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-yp-4" onchange="tick(this)">
+      <span class="ck-text">No one-on-one contact with campers without second adult in view</span>
+    </label>
+  </details>
+
+  <details class="ck-group">
+    <summary>💙 Mental Health Awareness <span class="ck-cnt" id="cnt-mha">0 / 5</span><span class="chev">›</span></summary>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-mha-1" onchange="tick(this)">
+      <span class="ck-text">Reviewed MESH (Mental, Emotional, Social Health) basics</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-mha-2" onchange="tick(this)">
+      <span class="ck-text">Recognizes signs of homesickness and knows staff response protocol</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-mha-3" onchange="tick(this)">
+      <span class="ck-text">Knows not to comment on food, body appearance, or eating behaviors of any camper</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-mha-4" onchange="tick(this)">
+      <span class="ck-text">Knows to escalate any self-harm discovery to Health Officer and Camp Director immediately</span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-mha-5" onchange="tick(this)">
+      <span class="ck-text">Reviewed safe messaging guidelines if a suicide-related situation arises</span>
+    </label>
+  </details>
+
+  <details class="ck-group">
+    <summary>🚒 Drills &amp; Exercises <span class="ck-cnt" id="cnt-drill">0 / 3</span><span class="chev">›</span></summary>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-drill-1" onchange="tick(this)">
+      <span class="ck-text">Participated in Code Red (fire) drill<span class="ck-sub">Monday just after noon each week</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-drill-2" onchange="tick(this)">
+      <span class="ck-text">Participated in Missing Swimmer (Code Blue) drill<span class="ck-sub">Start of each program week</span></span>
+    </label>
+    <label class="ck-item" onclick="toggle(this)">
+      <input type="checkbox" id="ck-drill-3" onchange="tick(this)">
+      <span class="ck-text">Reviewed Active Attacker tabletop — RUN · HIDE · FIGHT protocol</span>
+    </label>
+  </details>
+
+  <!-- TABLETOP SCENARIOS -->
+  <p class="sec-title">🎯 Tabletop Scenarios</p>
+  <p class="text-sm text-muted" style="margin-bottom:0.75rem;">Use for staff training discussions. Designed to surface decision-making, not to have a single "right answer."</p>
+
+  <details class="proto">
+    <summary>Scenario 1 — Anaphylaxis During Dinner <span class="chev">›</span></summary>
+    <div class="proto-body">
+      <div class="alert alert-amber"><strong>Situation:</strong> A 14-year-old Scout collapses during dinner, 10 minutes after eating. He has hives on his arms, is wheezing audibly, and tells you "my throat feels tight." His medical form lists a tree nut allergy. His EpiPen is in the Health Lodge, 400 yards away.</div>
+      <h4>Discussion Questions</h4>
+      <ul>
+        <li>Who calls 911? Who runs for the EpiPen? Who stays with the Scout?</li>
+        <li>Does camp have a stock epinephrine supply in program areas? Should it?</li>
+        <li>What is your radio communication — what do you say?</li>
+        <li>What do you do while waiting for the EpiPen to arrive?</li>
+        <li>How do you manage the 200 other campers still at dinner?</li>
+      </ul>
+      <p class="text-sm text-muted">Reference: <a href="standing-orders.html#emergencies">Anaphylaxis protocol</a></p>
+    </div>
+  </details>
+
+  <details class="proto">
+    <summary>Scenario 2 — Heat Stroke at Merit Badge <span class="chev">›</span></summary>
+    <div class="proto-body">
+      <div class="alert alert-amber"><strong>Situation:</strong> It is 2 PM, heat index 106°F. During the Cooking merit badge, a 15-year-old Scout stops responding to questions, appears confused, and when you check his temperature rectally it is 104.8°F (40.4°C). He is still walking but stumbling.</div>
+      <h4>Discussion Questions</h4>
+      <ul>
+        <li>Is this heat exhaustion or heat stroke? What is the defining distinction?</li>
+        <li>What do you do in the next 60 seconds? (Do not wait for EMS to cool.)</li>
+        <li>Where is the nearest cold water immersion source at this camp?</li>
+        <li>What are you telling 911 dispatch?</li>
+        <li>What do you do about the other Scouts at that merit badge station?</li>
+      </ul>
+      <p class="text-sm text-muted">Reference: <a href="standing-orders.html#environmental">Heat illness protocol</a> · <a href="iap.html">Extreme Heat IAP</a></p>
+    </div>
+  </details>
+
+  <details class="proto">
+    <summary>Scenario 3 — Missing Camper at 9 PM <span class="chev">›</span></summary>
+    <div class="proto-body">
+      <div class="alert alert-amber"><strong>Situation:</strong> During evening campfire, a Scoutmaster reports that one of his Scouts — a 12-year-old with ADHD and a history of running away from home — was not at the campfire. Last seen 45 minutes ago near the trading post. It is nearly dark.</div>
+      <h4>Discussion Questions</h4>
+      <ul>
+        <li>When do you call 911? (The standard says &gt;1 hour — does this situation change that?)</li>
+        <li>What information do you need before dispatching search parties?</li>
+        <li>How do you organize the initial search vs. waiting for SAR teams?</li>
+        <li>Who contacts parents, and when?</li>
+        <li>What do you tell the other 200 campers who are asking what's happening?</li>
+      </ul>
+      <p class="text-sm text-muted">Reference: <a href="iap.html#missing">Missing Camper IAP</a></p>
+    </div>
+  </details>
+
+  <details class="proto">
+    <summary>Scenario 4 — Self-Harm Discovery <span class="chev">›</span></summary>
+    <div class="proto-body">
+      <div class="alert alert-amber"><strong>Situation:</strong> During a swim check, you notice multiple parallel scars and what appears to be a fresh cut on a 16-year-old Scout's forearm. When you pull him aside, he becomes tearful and says "it's nothing, please don't tell anyone."</div>
+      <h4>Discussion Questions</h4>
+      <ul>
+        <li>How do you respond in the moment — what do you say first?</li>
+        <li>Can you promise confidentiality? What do you say when he asks you to keep it secret?</li>
+        <li>Who do you notify, in what order?</li>
+        <li>How do you handle the swim check so other campers don't notice?</li>
+        <li>When and how do parents get called?</li>
+        <li>What if the Scout says he has a plan to hurt himself tonight?</li>
+      </ul>
+      <p class="text-sm text-muted">Reference: <a href="standing-orders.html#mental-health">Self-Harm protocol</a></p>
+    </div>
+  </details>
+
+  <details class="proto">
+    <summary>Scenario 5 — Mass Casualty (Van Crash) <span class="chev">›</span></summary>
+    <div class="proto-body">
+      <div class="alert alert-amber"><strong>Situation:</strong> A troop transport van returning from an off-site hike crashes on Boy Scout Lane 200 yards from the camp gate. The van rolls. 4 Scouts and 2 adults are in the vehicle. You are the first senior staff on scene. You count multiple people who appear injured; some are not moving.</div>
+      <h4>Discussion Questions</h4>
+      <ul>
+        <li>What are the first three actions in the first 30 seconds?</li>
+        <li>Walk through START triage — who gets red, yellow, green, black?</li>
+        <li>Who calls 911? What information is given?</li>
+        <li>How do you manage bystanders (other campers who will see this from the road)?</li>
+        <li>When does command transfer to arriving EMS?</li>
+      </ul>
+      <p class="text-sm text-muted">Reference: <a href="iap.html#medical">Mass Casualty IAP</a></p>
+    </div>
+  </details>
+
+  <details class="proto">
+    <summary>Mental Health Tabletop — Possible Depression <span class="chev">›</span></summary>
+    <div class="proto-body">
+      <div class="alert alert-amber"><strong>Situation:</strong> On Day 3, a 13-year-old Scout hasn't eaten at two consecutive meals, is staying in his tent during activities, and told a cabin counselor "I just want to go home. I don't see the point in any of this." His medical form indicates a history of depression, and he is on an SSRI.</div>
+      <h4>Discussion Questions</h4>
+      <ul>
+        <li>Is this homesickness, depression, or something more serious — how do you decide?</li>
+        <li>What do you say to him? Role-play the opening 2 minutes of the conversation.</li>
+        <li>Who do you notify, and what do you say?</li>
+        <li>"I just don't see the point" — do you ask directly about suicidal thinking? How?</li>
+        <li>He's on an SSRI. The Health Lodge should have it. Did someone check that at check-in?</li>
+        <li>What's your plan for the next 24 hours if he stays at camp?</li>
+      </ul>
+      <p class="text-sm text-muted">Reference: <a href="standing-orders.html#mental-health">Mental Health protocols</a></p>
+    </div>
+  </details>
+
+  <!-- REQUIRED CERTIFICATIONS -->
+  <p class="sec-title">🎓 Required Certifications &amp; Qualifications</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Role</th><th>Required Certification</th><th>Expiration</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Camp Health Officer</strong></td><td>EMT-B or greater (Virginia licensed); CPR/AED; Youth Protection Training</td><td>Must be current throughout camp session</td></tr>
+        <tr><td><strong>All Staff</strong></td><td>CPR/First Aid; BSA Youth Protection Training</td><td>YPT annually; CPR/FA per certification cycle</td></tr>
+        <tr><td><strong>Aquatics Director</strong></td><td>BSA Aquatics Supervision or equivalent; Lifeguard certification</td><td>Per BSA NCAP standards</td></tr>
+        <tr><td><strong>Lifeguards</strong></td><td>Current lifeguard certification (ARC, YMCA, or equivalent)</td><td>Per certification cycle</td></tr>
+        <tr><td><strong>Shooting Sports</strong></td><td>NRA Range Safety Officer or BSA Shooting Sports certification</td><td>Per BSA NCAP standards</td></tr>
+        <tr><td><strong>Climbing/COPE</strong></td><td>BSA Climb On Safely trained; COPE/Climbing Director certification if applicable</td><td>Per BSA NCAP standards</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-amber" style="margin-top:1rem;">
+    <strong>BSA NCAP Standard HS-505:</strong> Camp Health Officer must be at least 18 (preference for 21+), currently certified in CPR/AED/first aid, and have completed BSA training for camp health officers.
+  </div>
+
+  <p class="sec-title">⭐ Recommended Additional Training</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0.6rem;">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:0.875rem;box-shadow:var(--shadow);">
+      <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.2rem;">Mental Health First Aid</div>
+      <div style="font-size:0.8rem;color:var(--muted);">8-hour certification — NAMI, ACA, SAMHSA. Recommended for Health Officer and Camp Director.</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:0.875rem;box-shadow:var(--shadow);">
+      <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.2rem;">Wilderness First Aid / WFR</div>
+      <div style="font-size:0.8rem;color:var(--muted);">Wilderness First Responder highly recommended for Health Officers at remote camps.</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:0.875rem;box-shadow:var(--shadow);">
+      <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.2rem;">ALICE / AVERT Training</div>
+      <div style="font-size:0.8rem;color:var(--muted);">Active Attacker Response — recommended for Camp Director and senior staff.</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:0.875rem;box-shadow:var(--shadow);">
+      <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.2rem;">ICS-100 &amp; ICS-200</div>
+      <div style="font-size:0.8rem;color:var(--muted);">FEMA online, free. Recommended for Camp Director, Commissioner, Program Director.</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:0.875rem;box-shadow:var(--shadow);">
+      <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.2rem;">Psychological First Aid</div>
+      <div style="font-size:0.8rem;color:var(--muted);">SAMHSA online, free. Recommended for Health Officer and Camp Director.</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:0.875rem;box-shadow:var(--shadow);">
+      <div style="font-weight:700;font-size:0.9rem;margin-bottom:0.2rem;">Stop the Bleed</div>
+      <div style="font-size:0.8rem;color:var(--muted);">Free, 2-hour course. Recommended for all senior staff.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── Checklist groups config ──────────────────────────────────────────────
+const groups = [
+  { id: 'lodge', total: 6 },
+  { id: 'aed',   total: 5 },
+  { id: 'docs',  total: 5 },
+  { id: 'ops',   total: 5 },
+  { id: 'know',  total: 5 },
+  { id: 'skills',total: 6 },
+  { id: 'camp',  total: 7 },
+  { id: 'er',    total: 5 },
+  { id: 'med',   total: 4 },
+  { id: 'yp',    total: 4 },
+  { id: 'mha',   total: 5 },
+  { id: 'drill', total: 3 },
+];
+
+// Prevent label click from double-toggling the checkbox
+document.querySelectorAll('.ck-item').forEach(item => {
+  item.addEventListener('click', function(e) {
+    if (e.target.tagName === 'INPUT') return;
+    const cb = this.querySelector('input[type="checkbox"]');
+    if (cb) {
+      cb.checked = !cb.checked;
+      cb.dispatchEvent(new Event('change'));
+    }
+    e.preventDefault();
+  });
+});
+
+function tick(cb) {
+  localStorage.setItem('ck_' + cb.id, cb.checked ? '1' : '0');
+  const item = cb.closest('.ck-item');
+  if (item) item.classList.toggle('done', cb.checked);
+  updateAllCounts();
+}
+
+function updateAllCounts() {
+  let total = 0, done = 0;
+  groups.forEach(g => {
+    let gDone = 0;
+    for (let i = 1; i <= g.total; i++) {
+      const cb = document.getElementById('ck-' + g.id + '-' + i);
+      if (cb && cb.checked) gDone++;
+    }
+    total += g.total;
+    done += gDone;
+    const cnt = document.getElementById('cnt-' + g.id);
+    if (cnt) cnt.textContent = gDone + ' / ' + g.total;
+  });
+  const fill = document.getElementById('prog-fill');
+  const label = document.getElementById('prog-label');
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  if (fill) fill.style.width = pct + '%';
+  if (label) label.textContent = done + ' / ' + total + ' items complete (' + pct + '%)';
+}
+
+function restoreAll() {
+  groups.forEach(g => {
+    for (let i = 1; i <= g.total; i++) {
+      const id = 'ck-' + g.id + '-' + i;
+      const cb = document.getElementById(id);
+      if (!cb) continue;
+      const saved = localStorage.getItem('ck_' + id);
+      if (saved === '1') {
+        cb.checked = true;
+        const item = cb.closest('.ck-item');
+        if (item) item.classList.add('done');
+      }
+    }
+  });
+  updateAllCounts();
+}
+
+function resetAll() {
+  if (!confirm('Reset all checklist items? This cannot be undone.')) return;
+  groups.forEach(g => {
+    for (let i = 1; i <= g.total; i++) {
+      const id = 'ck-' + g.id + '-' + i;
+      localStorage.removeItem('ck_' + id);
+      const cb = document.getElementById(id);
+      if (cb) {
+        cb.checked = false;
+        const item = cb.closest('.ck-item');
+        if (item) item.classList.remove('done');
+      }
+    }
+  });
+  updateAllCounts();
+}
+
+restoreAll();
+</script>
+</body>
+</html>

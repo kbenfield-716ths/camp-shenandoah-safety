@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debrief Forms — Camp Shenandoah 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="camp.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">⛺ Camp Shenandoah</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">🏠 Home</a>
+      <a href="standing-orders.html" class="nav-link">🩺 Standing Orders</a>
+      <a href="iap.html" class="nav-link">🚨 IAPs</a>
+      <a href="debrief.html" class="nav-link active">📝 Debrief</a>
+      <a href="training.html" class="nav-link">🎓 Training</a>
+    </div>
+    <a href="tel:911" class="nav-911">📞 911</a>
+  </div>
+</nav>
+
+<div class="page-hdr">
+  <div class="page-hdr-inner">
+    <div class="page-hdr-label">Virginia Headwaters Council, BSA — 2026</div>
+    <h1>📝 Debrief &amp; After-Action Review Forms</h1>
+    <p>Auto-saves locally on this device. Export to text for official records. Submit to Council within 7 days of any significant incident.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="alert alert-blue" style="margin-bottom:1.25rem;">
+    <strong>AAR Framework — four questions for any debrief:</strong>
+    1. What was supposed to happen? &nbsp;·&nbsp;
+    2. What actually happened? &nbsp;·&nbsp;
+    3. Why was there a difference? &nbsp;·&nbsp;
+    4. What do we do differently?
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" onclick="showTab('medical')" role="tab">🩺 Medical Incident</button>
+    <button class="tab" onclick="showTab('emergency')" role="tab">🚨 Emergency / IAP</button>
+    <button class="tab" onclick="showTab('mentalhealth')" role="tab">💙 Mental Health</button>
+    <button class="tab" onclick="showTab('weekly')" role="tab">📅 Weekly Review</button>
+    <button class="tab" onclick="showTab('season')" role="tab">🏁 End of Season</button>
+  </div>
+
+  <!-- MEDICAL INCIDENT DEBRIEF -->
+  <div id="tab-medical" class="tab-panel active">
+    <div class="alert alert-blue" style="margin-bottom:1rem;">Complete for all medical incidents resulting in off-site transport, AED use, or significant Health Lodge intervention.</div>
+
+    <p class="sec-title" style="margin-top:0;">Incident Identification</p>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="m-date">Date of Incident</label><input type="date" id="m-date" oninput="save('m-date')"></div>
+      <div class="form-group"><label class="lbl" for="m-time">Time of Incident</label><input type="time" id="m-time" oninput="save('m-time')"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="m-location">Location</label><input type="text" id="m-location" placeholder="e.g. Aquatics Area" oninput="save('m-location')"></div>
+      <div class="form-group">
+        <label class="lbl" for="m-type">Incident Type</label>
+        <select id="m-type" onchange="save('m-type')">
+          <option value="">Select…</option>
+          <option>Anaphylaxis / Allergic Reaction</option>
+          <option>Asthma Episode</option>
+          <option>Cardiac Arrest / AED Use</option>
+          <option>Head Injury / Concussion</option>
+          <option>Heat-Related Illness</option>
+          <option>Drowning / Near-Drowning</option>
+          <option>Fracture / Orthopedic</option>
+          <option>Seizure</option>
+          <option>Diabetic Emergency</option>
+          <option>Wound / Trauma</option>
+          <option>GI Illness</option>
+          <option>Respiratory Illness</option>
+          <option>Eye Injury</option>
+          <option>Dental Injury</option>
+          <option>Environmental (snake, tick, insect)</option>
+          <option>Fainting / Syncope</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="lbl" for="m-outcome">Outcome</label>
+      <select id="m-outcome" onchange="save('m-outcome')">
+        <option value="">Select…</option>
+        <option>Treated and discharged to camp</option>
+        <option>Transported to urgent care</option>
+        <option>Transported to Emergency Department by vehicle</option>
+        <option>Transported to Emergency Department by EMS/ambulance</option>
+        <option>Air transport (helicopter)</option>
+        <option>Sent home to parents (not ED)</option>
+        <option>Death</option>
+      </select>
+    </div>
+
+    <p class="sec-title">What Happened — Sequence of Events</p>
+    <div class="form-group"><label class="lbl" for="m-sequence">Describe the timeline of events in order. Be factual and specific — who noticed what, when, and what actions were taken.</label><textarea id="m-sequence" rows="5" oninput="save('m-sequence')"></textarea></div>
+
+    <p class="sec-title">AAR Analysis</p>
+    <div class="form-group"><label class="lbl" for="m-protocol">Which standing order or IAP protocol was followed? Was it followed correctly? Were there any gaps?</label><textarea id="m-protocol" rows="4" oninput="save('m-protocol')"></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="m-wentwell">What Went Well</label><textarea id="m-wentwell" rows="4" oninput="save('m-wentwell')"></textarea></div>
+      <div class="form-group"><label class="lbl" for="m-improve">What Could Be Improved</label><textarea id="m-improve" rows="4" oninput="save('m-improve')"></textarea></div>
+    </div>
+    <div class="form-group"><label class="lbl" for="m-actions">Action Items — include WHO is responsible and WHEN it will be done</label><textarea id="m-actions" rows="4" oninput="save('m-actions')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="m-staff-wellbeing">Staff Wellbeing — how did this incident affect responding staff? Is any follow-up support needed?</label><textarea id="m-staff-wellbeing" rows="3" oninput="save('m-staff-wellbeing')"></textarea></div>
+
+    <p class="sec-title">Completed By</p>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="m-name">Name</label><input type="text" id="m-name" oninput="save('m-name')"></div>
+      <div class="form-group"><label class="lbl" for="m-role">Role</label><input type="text" id="m-role" oninput="save('m-role')"></div>
+    </div>
+    <div class="form-group"><label class="lbl" for="m-completed">Date Completed</label><input type="date" id="m-completed" oninput="save('m-completed')"></div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" onclick="exportForm('medical')">📥 Export as Text</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ Print</button>
+      <button class="btn btn-danger" onclick="clearForm('medical')">🗑️ Clear Form</button>
+      <span class="save-note" id="save-note-medical">✓ Saved</span>
+    </div>
+  </div>
+
+  <!-- EMERGENCY / IAP DEBRIEF -->
+  <div id="tab-emergency" class="tab-panel">
+    <div class="alert alert-blue" style="margin-bottom:1rem;">Use after any IAP activation: fire drill, actual fire, missing camper/swimmer, active attacker, evacuation, mass casualty, or any event requiring ICS activation.</div>
+
+    <p class="sec-title" style="margin-top:0;">Event Identification</p>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="e-date">Date</label><input type="date" id="e-date" oninput="save('e-date')"></div>
+      <div class="form-group"><label class="lbl" for="e-activated">Time Activated</label><input type="time" id="e-activated" oninput="save('e-activated')"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="e-resolved">Time Resolved</label><input type="time" id="e-resolved" oninput="save('e-resolved')"></div>
+      <div class="form-group">
+        <label class="lbl" for="e-type">IAP Type</label>
+        <select id="e-type" onchange="save('e-type')">
+          <option value="">Select…</option>
+          <option>Fire (Code Red)</option>
+          <option>Severe Thunderstorm / Lightning</option>
+          <option>Tornado Warning</option>
+          <option>Flash Flooding</option>
+          <option>Extreme Heat</option>
+          <option>Missing Camper</option>
+          <option>Missing Swimmer (Code Blue)</option>
+          <option>Mass Casualty Incident</option>
+          <option>Active Attacker</option>
+          <option>Unwanted Person</option>
+          <option>Abuse Allegation</option>
+          <option>Full Evacuation</option>
+          <option>Power Outage</option>
+          <option>Water Shortage</option>
+          <option>Food Safety / Illness Outbreak</option>
+          <option>Drill (specify type)</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="e-ic">Incident Commander</label><input type="text" id="e-ic" oninput="save('e-ic')"></div>
+      <div class="form-group"><label class="lbl" for="e-resolution">How was the event resolved?</label><input type="text" id="e-resolution" oninput="save('e-resolution')"></div>
+    </div>
+
+    <p class="sec-title">Four AAR Questions</p>
+    <div class="form-group"><label class="lbl" for="e-planned">1. What was supposed to happen? (What does the IAP say?)</label><textarea id="e-planned" rows="3" oninput="save('e-planned')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="e-happened">2. What actually happened? (Timeline of actual events)</label><textarea id="e-happened" rows="4" oninput="save('e-happened')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="e-gaps">3. Why was there a difference? (Gaps between plan and reality)</label><textarea id="e-gaps" rows="3" oninput="save('e-gaps')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="e-actions">4. What do we do differently? (Specific action items with owner and date)</label><textarea id="e-actions" rows="3" oninput="save('e-actions')"></textarea></div>
+
+    <p class="sec-title">Supporting Details</p>
+    <div class="form-group"><label class="lbl" for="e-comms">Communications — how well did radio communications work? Were 911 and Scout Executive notified appropriately?</label><textarea id="e-comms" rows="3" oninput="save('e-comms')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="e-accountability">Staff &amp; Camper Accountability — was everyone accounted for? How long did accountability take? Any delays?</label><textarea id="e-accountability" rows="3" oninput="save('e-accountability')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="e-pfa">Staff &amp; Camper Wellbeing — was psychological first aid provided? Is any follow-up needed?</label><textarea id="e-pfa" rows="3" oninput="save('e-pfa')"></textarea></div>
+
+    <p class="sec-title">Completed By</p>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="e-name">Name</label><input type="text" id="e-name" oninput="save('e-name')"></div>
+      <div class="form-group"><label class="lbl" for="e-role">Role</label><input type="text" id="e-role" oninput="save('e-role')"></div>
+    </div>
+    <div class="form-group"><label class="lbl" for="e-completed">Date Completed</label><input type="date" id="e-completed" oninput="save('e-completed')"></div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" onclick="exportForm('emergency')">📥 Export as Text</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ Print</button>
+      <button class="btn btn-danger" onclick="clearForm('emergency')">🗑️ Clear Form</button>
+      <span class="save-note" id="save-note-emergency">✓ Saved</span>
+    </div>
+  </div>
+
+  <!-- MENTAL HEALTH DEBRIEF -->
+  <div id="tab-mentalhealth" class="tab-panel">
+    <div class="alert alert-red" style="margin-bottom:1rem;"><strong>Confidentiality:</strong> This form contains sensitive information. Store securely. Submit to Council Health Supervisor and Scout Executive only — do not leave accessible to other staff.</div>
+
+    <p class="sec-title" style="margin-top:0;">Incident Details</p>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="mh-date">Date</label><input type="date" id="mh-date" oninput="save('mh-date')"></div>
+      <div class="form-group">
+        <label class="lbl" for="mh-type">Incident Type</label>
+        <select id="mh-type" onchange="save('mh-type')">
+          <option value="">Select…</option>
+          <option>Suicidal ideation (no plan)</option>
+          <option>Suicidal ideation with plan / intent</option>
+          <option>Suicide attempt</option>
+          <option>Self-harm (NSSI)</option>
+          <option>Acute panic / anxiety crisis</option>
+          <option>Psychotic episode</option>
+          <option>Severe depression / mood crisis</option>
+          <option>Disordered eating behavior</option>
+          <option>Substance use / intoxication</option>
+          <option>Grief / traumatic loss reaction</option>
+          <option>Homesickness (severe)</option>
+          <option>Behavioral crisis</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="lbl" for="mh-outcome">Outcome</label>
+      <select id="mh-outcome" onchange="save('mh-outcome')">
+        <option value="">Select…</option>
+        <option>Resolved; camper remained at camp with monitoring plan</option>
+        <option>Parents notified; camper sent home voluntarily</option>
+        <option>Parents notified; camper sent home per recommendation</option>
+        <option>Transported to ED (mental health evaluation)</option>
+        <option>911 activated; law enforcement responded</option>
+        <option>Ongoing monitoring — not yet resolved</option>
+      </select>
+    </div>
+
+    <p class="sec-title">Response Quality</p>
+    <div class="form-group"><label class="lbl" for="mh-first-response">How was the first staff response? What was said / done in the first few minutes?</label><textarea id="mh-first-response" rows="3" oninput="save('mh-first-response')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="mh-escalation">Was the escalation pathway followed? (Health Officer → Camp Director → Parents → 911) How was confidentiality maintained?</label><textarea id="mh-escalation" rows="3" oninput="save('mh-escalation')"></textarea></div>
+
+    <p class="sec-title">Gaps &amp; Improvements</p>
+    <div class="form-group"><label class="lbl" for="mh-gaps">What gaps in training, protocol, or resources made this harder to manage?</label><textarea id="mh-gaps" rows="3" oninput="save('mh-gaps')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="mh-actions">Action items for improvement</label><textarea id="mh-actions" rows="3" oninput="save('mh-actions')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="mh-staff-wellbeing">Responding Staff Wellbeing — was psychological first aid offered? Is any staff follow-up needed?</label><textarea id="mh-staff-wellbeing" rows="3" oninput="save('mh-staff-wellbeing')"></textarea></div>
+
+    <p class="sec-title">Completed By</p>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="mh-name">Name</label><input type="text" id="mh-name" oninput="save('mh-name')"></div>
+      <div class="form-group"><label class="lbl" for="mh-role">Role</label><input type="text" id="mh-role" oninput="save('mh-role')"></div>
+    </div>
+    <div class="form-group"><label class="lbl" for="mh-completed">Date Completed</label><input type="date" id="mh-completed" oninput="save('mh-completed')"></div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" onclick="exportForm('mentalhealth')">📥 Export as Text</button>
+      <button class="btn btn-danger" onclick="clearForm('mentalhealth')">🗑️ Clear Form</button>
+      <span class="save-note" id="save-note-mentalhealth">✓ Saved</span>
+    </div>
+  </div>
+
+  <!-- WEEKLY LOG REVIEW -->
+  <div id="tab-weekly" class="tab-panel">
+    <div class="alert alert-blue" style="margin-bottom:1rem;">Complete at the end of each program week. Shared between Health Officer and Camp Director.</div>
+
+    <p class="sec-title" style="margin-top:0;">Week Summary</p>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="w-week">Week Number / Dates</label><input type="text" id="w-week" placeholder="e.g. Week 2 — June 15–21" oninput="save('w-week')"></div>
+      <div class="form-group"><label class="lbl" for="w-census">Average Daily Census</label><input type="number" id="w-census" placeholder="e.g. 248" oninput="save('w-census')"></div>
+    </div>
+    <div class="form-group"><label class="lbl" for="w-visits">Total Health Lodge Visits</label><input type="number" id="w-visits" oninput="save('w-visits')"></div>
+
+    <p class="sec-title">Incident Summary</p>
+    <div class="form-group"><label class="lbl" for="w-incidents">Summarize all significant health incidents this week (no identifying information needed here)</label><textarea id="w-incidents" rows="4" oninput="save('w-incidents')"></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="w-transports">Off-site transports this week</label><textarea id="w-transports" rows="3" oninput="save('w-transports')"></textarea></div>
+      <div class="form-group"><label class="lbl" for="w-drills">Drills completed this week</label><textarea id="w-drills" rows="3" oninput="save('w-drills')"></textarea></div>
+    </div>
+
+    <p class="sec-title">Trends &amp; Issues</p>
+    <div class="form-group"><label class="lbl" for="w-trends">Recurring or trending issues that need attention (heat, GI illness, mental health, specific activity injury pattern)</label><textarea id="w-trends" rows="3" oninput="save('w-trends')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="w-supplies">Supply &amp; Equipment Status — any shortages or equipment issues to address before next week?</label><textarea id="w-supplies" rows="3" oninput="save('w-supplies')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="w-physician">Notes for Council Physician — any cases or patterns the Council Physician should be aware of?</label><textarea id="w-physician" rows="3" oninput="save('w-physician')"></textarea></div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" onclick="exportForm('weekly')">📥 Export as Text</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ Print</button>
+      <button class="btn btn-danger" onclick="clearForm('weekly')">🗑️ Clear Form</button>
+      <span class="save-note" id="save-note-weekly">✓ Saved</span>
+    </div>
+  </div>
+
+  <!-- END OF SEASON -->
+  <div id="tab-season" class="tab-panel">
+    <div class="alert alert-blue" style="margin-bottom:1rem;">Complete within 2 weeks of the final camp session. Shared with Council Physician, Scout Executive, and retained in the Council accreditation file.</div>
+
+    <p class="sec-title" style="margin-top:0;">Season Overview</p>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="s-year">Camp Year</label><input type="text" id="s-year" value="2026" oninput="save('s-year')"></div>
+      <div class="form-group"><label class="lbl" for="s-sessions">Number of Sessions</label><input type="number" id="s-sessions" oninput="save('s-sessions')"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="s-participants">Total Participants</label><input type="number" id="s-participants" oninput="save('s-participants')"></div>
+      <div class="form-group"><label class="lbl" for="s-visits">Total Health Lodge Visits</label><input type="number" id="s-visits" oninput="save('s-visits')"></div>
+    </div>
+
+    <p class="sec-title">Significant Events</p>
+    <div class="form-group"><label class="lbl" for="s-events">List all significant medical events, IAP activations, and other notable incidents from the season</label><textarea id="s-events" rows="5" oninput="save('s-events')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="s-transports">Total off-site transports and outcomes</label><textarea id="s-transports" rows="3" oninput="save('s-transports')"></textarea></div>
+
+    <p class="sec-title">Review &amp; Recommendations</p>
+    <div class="form-group"><label class="lbl" for="s-standing-orders">Standing Orders &amp; IAP Review — which protocols were used most often? Any found to be unclear, incomplete, or outdated? Which IAPs were activated?</label><textarea id="s-standing-orders" rows="4" oninput="save('s-standing-orders')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="s-training">Training &amp; Competency — how well-prepared was the staff? What training gaps were observed? Recommended training additions for next season?</label><textarea id="s-training" rows="4" oninput="save('s-training')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="s-equipment">Equipment &amp; Supply — changes needed before next season</label><textarea id="s-equipment" rows="3" oninput="save('s-equipment')"></textarea></div>
+    <div class="form-group"><label class="lbl" for="s-recommendations">Top 3–5 Recommendations to the Council Physician and Scout Executive for next season</label><textarea id="s-recommendations" rows="5" oninput="save('s-recommendations')"></textarea></div>
+
+    <p class="sec-title">Sign-Off</p>
+    <div class="form-row">
+      <div class="form-group"><label class="lbl" for="s-ho-name">Health Officer Name</label><input type="text" id="s-ho-name" oninput="save('s-ho-name')"></div>
+      <div class="form-group"><label class="lbl" for="s-ho-date">Date</label><input type="date" id="s-ho-date" oninput="save('s-ho-date')"></div>
+    </div>
+    <div class="form-group"><label class="lbl" for="s-cd-review">Camp Director Review / Comments</label><textarea id="s-cd-review" rows="3" oninput="save('s-cd-review')"></textarea></div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" onclick="exportForm('season')">📥 Export for Council</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ Print</button>
+      <button class="btn btn-danger" onclick="clearForm('season')">🗑️ Clear Form</button>
+      <span class="save-note" id="save-note-season">✓ Saved</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Tab switching
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Auto-save individual field
+function save(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  localStorage.setItem('debrief_' + id, el.value);
+  // Show saved indicator for the active tab
+  const tab = id.split('-')[0];
+  const note = document.getElementById('save-note-' + tab) ||
+               document.getElementById('save-note-medical');
+  if (note) {
+    note.classList.add('show');
+    clearTimeout(note._t);
+    note._t = setTimeout(() => note.classList.remove('show'), 2000);
+  }
+}
+
+// Restore all saved values on page load
+function restoreAll() {
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key.startsWith('debrief_')) continue;
+    const id = key.replace('debrief_', '');
+    const el = document.getElementById(id);
+    if (el) el.value = localStorage.getItem(key);
+  }
+}
+
+// Export form as text file
+const formFields = {
+  medical: [
+    ['Date','m-date'],['Time','m-time'],['Location','m-location'],
+    ['Incident Type','m-type'],['Outcome','m-outcome'],
+    ['Sequence of Events','m-sequence'],['Protocol Adherence','m-protocol'],
+    ['What Went Well','m-wentwell'],['What Could Be Improved','m-improve'],
+    ['Action Items','m-actions'],['Staff Wellbeing','m-staff-wellbeing'],
+    ['Completed By','m-name'],['Role','m-role'],['Date Completed','m-completed']
+  ],
+  emergency: [
+    ['Date','e-date'],['Time Activated','e-activated'],['Time Resolved','e-resolved'],
+    ['IAP Type','e-type'],['Incident Commander','e-ic'],['How Resolved','e-resolution'],
+    ['1. What Was Supposed to Happen','e-planned'],['2. What Actually Happened','e-happened'],
+    ['3. Why Was There a Difference','e-gaps'],['4. What Do We Do Differently','e-actions'],
+    ['Communications','e-comms'],['Accountability','e-accountability'],['Staff Wellbeing','e-pfa'],
+    ['Completed By','e-name'],['Role','e-role'],['Date Completed','e-completed']
+  ],
+  mentalhealth: [
+    ['Date','mh-date'],['Incident Type','mh-type'],['Outcome','mh-outcome'],
+    ['First Staff Response','mh-first-response'],['Escalation Pathway','mh-escalation'],
+    ['Gaps','mh-gaps'],['Action Items','mh-actions'],['Staff Wellbeing','mh-staff-wellbeing'],
+    ['Completed By','mh-name'],['Role','mh-role'],['Date Completed','mh-completed']
+  ],
+  weekly: [
+    ['Week','w-week'],['Average Daily Census','w-census'],['Total Health Lodge Visits','w-visits'],
+    ['Incident Summary','w-incidents'],['Off-site Transports','w-transports'],
+    ['Drills Completed','w-drills'],['Trending Issues','w-trends'],
+    ['Supply & Equipment Status','w-supplies'],['Notes for Council Physician','w-physician']
+  ],
+  season: [
+    ['Camp Year','s-year'],['Sessions','s-sessions'],['Total Participants','s-participants'],
+    ['Total Health Lodge Visits','s-visits'],['Significant Events','s-events'],
+    ['Off-site Transports','s-transports'],['Standing Orders & IAP Review','s-standing-orders'],
+    ['Training & Competency','s-training'],['Equipment & Supply','s-equipment'],
+    ['Recommendations','s-recommendations'],['Health Officer Name','s-ho-name'],
+    ['Sign-Off Date','s-ho-date'],['Camp Director Review','s-cd-review']
+  ]
+};
+
+const formTitles = {
+  medical: 'Camp Shenandoah — Medical Incident Debrief',
+  emergency: 'Camp Shenandoah — Emergency / IAP Activation Debrief',
+  mentalhealth: 'Camp Shenandoah — Mental Health Incident Debrief',
+  weekly: 'Camp Shenandoah — Weekly Log Review',
+  season: 'Camp Shenandoah — End-of-Season Review'
+};
+
+function exportForm(formId) {
+  const fields = formFields[formId];
+  if (!fields) return;
+  let lines = [
+    formTitles[formId],
+    'Virginia Headwaters Council, BSA',
+    'Exported: ' + new Date().toLocaleString(),
+    '='.repeat(60), ''
+  ];
+  fields.forEach(([label, id]) => {
+    const el = document.getElementById(id);
+    const val = el ? el.value.trim() : '';
+    lines.push(label.toUpperCase());
+    lines.push(val || '(not completed)');
+    lines.push('');
+  });
+  lines.push('='.repeat(60));
+  lines.push('Submit to Council within 7 days of any significant incident.');
+
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'CampShenandoah-Debrief-' + formId + '-' + new Date().toISOString().slice(0,10) + '.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function clearForm(formId) {
+  if (!confirm('Clear all fields in this form? This cannot be undone.')) return;
+  const fields = formFields[formId];
+  if (!fields) return;
+  fields.forEach(([, id]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.value = '';
+    localStorage.removeItem('debrief_' + id);
+  });
+}
+
+restoreAll();
+</script>
+</body>
+</html>

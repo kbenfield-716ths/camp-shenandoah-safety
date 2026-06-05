@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1b3a6b">
+<title>Camp Shenandoah — Health &amp; Safety</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="camp.css">
+<style>
+.hero { background: linear-gradient(135deg, #10243f 0%, #1b3a6b 60%, #1e4080 100%); color: #fff; padding: 2rem 1.25rem 1.75rem; }
+.hero-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.hero-text h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+.hero-text h1 span { opacity: 0.65; font-weight: 400; font-size: 1.1rem; display: block; margin-bottom: 0.2rem; letter-spacing: 0; }
+.hero-text p { font-size: 0.84rem; opacity: 0.65; margin-top: 0.5rem; }
+.hero-911 { display: flex; flex-direction: column; gap: 0.5rem; flex-shrink: 0; }
+.btn-911 { display: flex; align-items: center; gap: 0.5rem; background: var(--red); color: #fff; font-weight: 700; font-size: 1.1rem; padding: 0.65rem 1.25rem; border-radius: var(--r); text-decoration: none; letter-spacing: -0.01em; }
+.btn-988 { display: flex; align-items: center; gap: 0.5rem; background: #1d4ed8; color: #fff; font-weight: 700; font-size: 1rem; padding: 0.55rem 1.1rem; border-radius: var(--r); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">⛺ Camp Shenandoah</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">🏠 Home</a>
+      <a href="standing-orders.html" class="nav-link">🩺 Standing Orders</a>
+      <a href="iap.html" class="nav-link">🚨 IAPs</a>
+      <a href="debrief.html" class="nav-link">📝 Debrief</a>
+      <a href="training.html" class="nav-link">🎓 Training</a>
+    </div>
+    <a href="tel:911" class="nav-911">📞 911</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1><span>Virginia Headwaters Council, BSA</span>Health Lodge &amp; Safety Reference 2026</h1>
+      <p>Camp Director: Robert Clemmer &nbsp;·&nbsp; Council Physician: Kyle Enfield, MD &nbsp;·&nbsp; 222 Boy Scout Lane, Swoope VA</p>
+    </div>
+    <div class="hero-911">
+      <a href="tel:911" class="btn-911">📞 Call 911</a>
+      <a href="tel:988" class="btn-988">💙 Crisis: 988</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="alert alert-red" style="margin-bottom:1.5rem;">
+    <strong>In any emergency — call 911 first.</strong> These plans supplement, not replace, professional emergency services. The Camp Director is Incident Commander. The Scout Executive has final authority on all external communications.
+  </div>
+
+  <p class="sec-title">Quick Access</p>
+  <div class="nav-cards">
+    <a href="standing-orders.html" class="nav-card">
+      <span class="icon">🩺</span>
+      <h3>Standing Orders</h3>
+      <p>Medical protocols for Health Officer. Emergencies, trauma, environmental, mental health, medications.</p>
+    </a>
+    <a href="iap.html" class="nav-card">
+      <span class="icon">🚨</span>
+      <h3>Incident Action Plans</h3>
+      <p>Fire, missing camper, medical emergency, active attacker, evacuation, and all major IAPs.</p>
+    </a>
+    <a href="debrief.html" class="nav-card">
+      <span class="icon">📝</span>
+      <h3>Debrief Forms</h3>
+      <p>After-action review forms for medical incidents, emergencies, mental health events, and weekly review.</p>
+    </a>
+    <a href="training.html" class="nav-card">
+      <span class="icon">🎓</span>
+      <h3>Training &amp; Checklists</h3>
+      <p>Pre-camp readiness, Health Officer orientation, all-staff training, tabletop scenarios.</p>
+    </a>
+  </div>
+
+  <p class="sec-title">Emergency Services</p>
+  <div class="contacts-grid">
+    <div class="contact-card emerg">
+      <div class="c-label">Emergency</div>
+      <div class="c-name">Police / Fire / EMS</div>
+      <a href="tel:911" class="c-phone">📞 911</a>
+    </div>
+    <div class="contact-card emerg">
+      <div class="c-label">Mental Health Crisis</div>
+      <div class="c-name">988 Suicide &amp; Crisis Lifeline</div>
+      <a href="tel:988" class="c-phone">📞 988</a>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Augusta Co. Dispatch</div>
+      <div class="c-name">Emergency Communications</div>
+      <a href="tel:5402455501" class="c-phone">540-245-5501</a>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Augusta Health — ED</div>
+      <div class="c-name">78 Medical Center Dr, Fishersville</div>
+      <a href="tel:5403324444" class="c-phone">540-332-4444</a>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Valley CSB</div>
+      <div class="c-name">Mental Health Crisis Services</div>
+      <a href="tel:5408850866" class="c-phone">540-885-0866</a>
+    </div>
+    <div class="contact-card emerg">
+      <div class="c-label">BSA SafeScouting</div>
+      <div class="c-name">Abuse / Youth at Risk (24 hr)</div>
+      <a href="tel:8447268871" class="c-phone">844-726-8871</a>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Virginia CPS</div>
+      <div class="c-name">Child Protective Services</div>
+      <a href="tel:8005527096" class="c-phone">800-552-7096</a>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Augusta Co. Health Dept</div>
+      <div class="c-name">Foodborne Illness / Outbreak</div>
+      <a href="tel:5402455660" class="c-phone">540-245-5660</a>
+    </div>
+  </div>
+
+  <p class="sec-title" style="margin-top:1.75rem;">Council &amp; Camp Staff</p>
+  <div class="contacts-grid">
+    <div class="contact-card">
+      <div class="c-label">Scout Executive</div>
+      <div class="c-name">Susan Hart</div>
+      <a href="tel:4348723320" class="c-phone">434-872-3320</a>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Council Physician</div>
+      <div class="c-name">Kyle Enfield, MD</div>
+      <a href="tel:4342828263" class="c-phone">434-282-8263</a>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Camp Director</div>
+      <div class="c-name">Robert Clemmer</div>
+      <a href="tel:5402922391" class="c-phone">540-292-2391</a>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Council President</div>
+      <div class="c-name">Mike White</div>
+      <a href="tel:4342842271" class="c-phone">434-284-2271</a>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">VP Properties</div>
+      <div class="c-name">Paul Hansohn</div>
+      <a href="tel:5404218418" class="c-phone">540-421-8418</a>
+    </div>
+    <div class="contact-card">
+      <div class="c-label">Camp Office</div>
+      <div class="c-name">222 Boy Scout Lane, Swoope VA 24479</div>
+      <a href="tel:5408867513" class="c-phone">540-886-7513</a>
+    </div>
+  </div>
+
+  <p class="sec-title" style="margin-top:1.75rem;">Siren Codes &amp; Radio Protocol</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Signal</th><th>Meaning</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-red">Rise &amp; Fall</span></td>
+          <td>General emergency</td>
+          <td>All campers → Parade Field; all staff → assigned positions</td>
+        </tr>
+        <tr>
+          <td><em>No siren</em></td>
+          <td>Situation managed by radio/runner only</td>
+          <td>Do not alarm camp population</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-blue">Code Blue</span></td>
+          <td>Missing Swimmer — <strong>only radio code word used</strong></td>
+          <td>Commissioner sounds siren; pre-assigned staff → Aquatics; Camp Director calls 911</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-red">Code Red</span></td>
+          <td>Fire</td>
+          <td>Announce FIRE + location on radio; Commissioner activates siren</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-amber" style="margin-top:1.5rem;">
+    <strong>ICS Command Chain:</strong> Camp Director (IC) → Asst. Camp Director → Commissioner → Program Director → Camp Health Officer. The <strong>Scout Executive</strong> has ultimate authority on all external communications and media. Staff do not contact anyone outside camp unless authorized by Scout Executive or Camp Director.
+  </div>
+
+  <p class="text-sm text-muted" style="margin-top:1.5rem;">
+    Virginia Headwaters Council, BSA · 617 Greenville Ave, Staunton VA 24401 · <a href="tel:5409436675">540-943-6675</a><br>
+    Standing Orders reviewed June 2025 · Signed: Kyle B. Enfield, MD, FSHEA, FCCM, Council Physician
+  </p>
+
+</div>
+</body>
+</html>
